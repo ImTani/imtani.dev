@@ -30,7 +30,7 @@ site/writing/<slug>.html           generated pages — never edit, never commit
   `articles/drafts/<slug>/` to `site/articles/<slug>/` and committing it here.
 - `draft: true` in the front matter is the belt to the folder's braces: a
   published folder that says it is a draft is skipped by the build (with a
-  warning, so it cannot stop the six-hourly deploy).
+  warning, so it cannot stop the scheduled deploy).
 - The roots are set in one place, `tools/writing/config.ts`.
   `WRITING_DRAFTS_DIR` overrides the drafts root; the editor alone also takes
   `WRITING_PUBLISHED_DIR`, for testing against a copy.

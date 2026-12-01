@@ -1,4 +1,4 @@
-# Weekly rebake and deploy.
+# Daily rebake and deploy — six-hourly once the hub ships.
 #
 # This is architecture, not housekeeping. The substrate is a pure function of
 # (seed, epoch, now), so a visitor's browser must simulate every step between
@@ -19,14 +19,30 @@
 # chunks across frames rather than blocking, so 1.2 s is a visible fast-forward
 # and not a stall — but if this workflow stops running, the fast-forward grows
 # every six hours and nothing else will report it.
+#
+# For now it runs daily. The home page is plain HTML; the only page that runs
+# the substrate is the noindex /harness, so nobody public sees the catch-up yet.
+# When the hub replaces the holding page, go back to '0 */6 * * *'.
+#
+# Do not go sparser than daily. The bake resumes from the snapshot in the
+# Actions cache below, and GitHub evicts a cache entry nobody has read for 7
+# days — and it drops scheduled runs under load (in Nov 2026 the six-hourly
+# schedule actually ran every 9 hours at the median, with gaps up to 19.6).
+# An evicted snapshot means replaying from the epoch: about 11 minutes of
+# compute in Dec 2026, growing 2.5 a month. One of those outweighs weeks of
+# daily runs.
+#
+# Scheduled runs do not count as repository activity: GitHub still disables
+# this workflow after 60 days without a commit. Check after any long gap.
 
 name: rebake
 
 on:
   schedule:
-    # Every six hours. See the note above: this interval is the bound on
-    # worst-case catch-up, not a housekeeping cadence.
-    - cron: '0 */6 * * *'
+    # Daily, off the top of the hour, where GitHub delays and drops scheduled
+    # runs most. See the note above for why daily is the floor and six-hourly
+    # the target.
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:

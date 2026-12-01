@@ -33,8 +33,9 @@ const target = stepAt(now);
  * Baking from the epoch every time makes this job's cost grow with the age of
  * the site rather than with the interval since the last bake — at a one-second
  * tick that is 51 seconds after a week and roughly half an hour after a year,
- * for a job that runs four times a day. Resuming bounds it at the rebake
- * interval instead: six hours of world time is 21,600 steps, about 1.2 seconds.
+ * for a job that runs every day. Resuming bounds it at the rebake interval
+ * instead: one day of world time is 86,400 steps, about 5 seconds, and six
+ * hours (the interval once the hub ships) is 21,600, about 1.2.
  *
  * This is caching, not a change to the world. Resuming from a checkpoint at
  * step N produces exactly what replaying from the epoch to step N produces —

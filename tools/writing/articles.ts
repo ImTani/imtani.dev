@@ -339,7 +339,7 @@ export interface Discovery {
  * Every article to build. Published ones always; drafts only when asked and
  * only if the drafts folder exists. A published folder whose front matter says
  * `draft: true` is left out with a warning rather than failing the build: CI
- * also deploys the six-hourly rebake, and one unfinished article should not be
+ * also deploys the scheduled rebake, and one unfinished article should not be
  * able to stop that. A slug in both places is an error — it would be two pages
  * at one URL.
  */

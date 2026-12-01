@@ -79,7 +79,10 @@ Worst-case catch-up is set by the rebake interval, not by the age of the site:
 | one day | 86,400 | 5.0 s |
 | one week | 604,800 | 35.0 s |
 
-`rebake.yml` runs six-hourly to hold the first row. That 1.2 s is not a stall:
+`rebake.yml` is meant to run six-hourly to hold the first row. Until the hub
+replaces the holding page, only the noindex `/harness` runs the substrate, so it
+runs daily — the floor set by the Actions cache's 7-day eviction (see the note
+in `rebake.yml`). That 1.2 s is not a stall:
 the client advances in bounded chunks across frames, so the world is on screen
 immediately and fast-forwards to the present while you watch — which shows the
 history is real rather than claiming it.
